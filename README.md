@@ -21,6 +21,7 @@ The 50 Shades of Paid site (50shadesofpaid.com) is a separate repository. Both s
 | `_redirects` | Old addresses and where they land |
 | `sitemap.xml`, `sitemap-pages.xml`, `sitemap-journal.xml` | Sitemaps |
 | `llms.txt`, `robots.txt` | For AI assistants and crawlers |
+| `STATUS.md` | The project status ledger: what is DONE, what is open, who owns it. Kept off the public site by `_redirects` |
 
 Pages are served without `.html`: `about.html` is `/about`.
 

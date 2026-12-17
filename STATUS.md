@@ -28,6 +28,10 @@ The 50 Shades of Paid site keeps its own ledger in its own repository. The share
 - DECIDED December 5, 2026: changes ship on a branch with a pull request. Nothing goes live until Kadena merges.
 - DECIDED December 4, 2026: Visual Intelligence Standard, Version 1.1, is the one brand kit for both sites.
 
+- DECIDED December 17, 2026: the January 5 Journal piece, with its drawing and motion, is the pattern for January 2027 (K-35).
+- DECIDED December 17, 2026: scheduled Journal pieces keep publishing at 6:00 am during the January 9 freeze. All are loaded by January 8 (K-37).
+- DECIDED December 17, 2026: the Journal never republishes the same thing. A familiar topic returns only with a more nuanced perspective.
+
 ## DONE
 
 69 pull requests merged, December 4 to December 14, 2026. Grouped by what they delivered.
@@ -79,6 +83,14 @@ Also DONE, outside the repository:
 | K-15 | Resubmit `sitemap.xml` in Google Search Console and Bing after the last merge. | Kadena | Jan 13 |
 | K-16 | Walk the site as a stranger: every page, form and booking link. | Kadena | Jan 12 |
 | K-17 | Fix what the walk-through finds; final ship check. | Claude builds, Kadena merges | Jan 13 |
+
+## OPEN: the January 2027 Journal, one piece a day at 6:00 am Dallas time
+
+| # | Task | Owner | Due |
+|---|---|---|---|
+| K-36 | Write, draw and animate the other 29 pieces in batches of ten. Load every one into `queue/` before the freeze. | Claude builds, Kadena merges | Jan 8 |
+
+How it works: each piece waits in `queue/`. `.github/workflows/journal-6am.yml` runs `scripts/publish_journal.py`, which publishes whatever is due. To pull a piece, delete its folder. To move it, change the date in the folder name, `card.json` and `post.html`.
 
 ## OPEN: due February 14, 2027 (The Study opens)
 

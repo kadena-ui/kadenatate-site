@@ -15,3 +15,5 @@
 /case-studies /testimonials 301
 /case-studies.html /testimonials 301
 /STATUS.md / 302
+/queue/* /journal 302
+/scripts/* /journal 302

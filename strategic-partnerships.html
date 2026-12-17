@@ -389,6 +389,28 @@ footer.sitefoot{background:#F7F1E5;border-top:1px solid #DDD0B6;padding:0;margin
 main h1,main h2,main h3{text-wrap:balance}main p{text-wrap:pretty}
 @media(max-width:900px){.collab-grid,.proof-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.collab-grid,.proof-grid{grid-template-columns:1fr}}
+
+/* hero line and ways to collaborate, Dec 17 2026 */
+.sp-hero-line{margin:22px auto 0;font:italic 500 1.4rem/1.4 var(--serif);color:var(--gold)}
+.collab-ways{background:var(--cream)}
+.collab-ways h2{color:var(--navy)}
+.collab-ways .lead{color:var(--mid);max-width:760px}
+.ways-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:34px}
+.way{position:relative;height:270px;perspective:1600px;cursor:pointer}
+.way-in{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.way.on .way-in{transform:rotateY(180deg)}
+.way-face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:30px 32px 56px;display:flex;flex-direction:column}
+.way-back{transform:rotateY(180deg);justify-content:center}
+.way h3{font:600 2rem/1.15 var(--serif);color:var(--navy);margin:16px 0 8px}
+.way .tag{font:italic 500 1.25rem/1.4 var(--serif);color:var(--gold-ink);margin:0}
+.way-back h3{margin-top:0;margin-bottom:12px}
+.way .desc{font:400 1.05rem/1.6 var(--sans);color:var(--ink);margin:0}
+.way .flip-btn{position:absolute;right:14px;bottom:14px;z-index:3;font:600 12px/1 var(--sans);background:#fff;color:var(--navy);border:1px solid var(--gold);border-radius:999px;padding:8px 12px;cursor:pointer}
+.way .flip-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.way .flip-btn .t-back{display:none}.way.on .flip-btn .t-front{display:none}.way.on .flip-btn .t-back{display:inline}
+.collab-ways .sp-talk{margin-top:26px;text-align:center}
+@media(prefers-reduced-motion:reduce){.way-in{transition:none}}
+@media(max-width:760px){.ways-grid{grid-template-columns:1fr}.way{height:290px}}
 </style>
 </head>
 <body>
@@ -405,14 +427,13 @@ main h1,main h2,main h3{text-wrap:balance}main p{text-wrap:pretty}
 <section class="hero wwm-hero navy"><div class="wrap">
 <p class="eyebrow">Strategic partnerships</p>
 <h1>Expand what’s possible for the businesses you serve.</h1>
-<p class="lead">Better growth decisions create stronger businesses, healthier economies, and more resilient entrepreneurial communities.</p>
+<p class="lead">Bring practical business growth education, revenue strategies and business model expertise to the people who already look to you for guidance.</p>
+<p class="sp-hero-line">You have the relationships. I bring complementary expertise.</p>
 </div></section>
-<section class="section" id="partners"><div class="wrap">
-<div class="wwm-two sp-two">
-<article id="institutions"><p class="eyebrow">For institutions</p><h3>Invest in entrepreneurial success.</h3><p>Give the founders you serve access to sophisticated decision tools, executive education, and practical methodologies that help them pursue growth without wasting valuable time, money, and resources.</p><p class="sp-who">Financial institutions, colleges, accelerators, associations, and growth cohorts.</p><a class="btn" href="mailto:support@50shadesofpaid.com?subject=Institutional%20engagement%20inquiry">Explore institutional engagements</a></article>
-<article id="advisors"><p class="eyebrow">For advisors</p><h3>Bring more possibilities to the table.</h3><p>Complement the expertise you already provide with revenue strategy, business model innovation, and growth decision methodologies that expand the value you bring to your clients.</p><p class="sp-who">Accountants, fractional executives, consultants, financial professionals, and business advisors.</p><a class="btn" href="mailto:support@50shadesofpaid.com?subject=Referral%20partnership%20inquiry">Explore referral partnerships</a></article>
-</div>
-<p class="sp-talk">Looking for a speaker? <a class="link" href="/media#topics">See the keynote topics</a></p>
+<section class="section collab-ways" id="partners"><div class="wrap">
+<div class="head"><p class="eyebrow">Ways to collaborate</p><h2>Let’s build on what you already do well.</h2><p class="lead">You don’t have to build everything from scratch to deliver more value to the people you serve.</p></div>
+<div class="ways-grid"><article class="way" id="educate"><div class="way-in"><div class="way-face way-front"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" fill="none" stroke="#C9A457" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="44" height="28" rx="2"/><path d="M32 38v8M20 56l12-10 12 10M6 10h52"/><path d="M18 30l8-8 6 5 10-11"/></svg><h3>Educate</h3><p class="tag">Give your audience something they can put to work.</p></div><div class="way-face way-back" aria-hidden="true"><h3>Educate</h3><p class="desc">Bring practical workshops, executive education and business growth programs to your organization.</p></div></div><button type="button" class="flip-btn" aria-pressed="false" aria-label="Turn over: Educate"><span class="t-front">Turn over ↻</span><span class="t-back">Turn back ↺</span></button></article><article class="way" id="license"><div class="way-in"><div class="way-face way-front"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" fill="none" stroke="#C9A457" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="12" width="9" height="40" rx="1.5"/><rect x="21" y="12" width="9" height="40" rx="1.5"/><path d="M34 15l8-2.5 11 37.5-8 2.5z"/><path d="M10 22h9M21 22h9M10 42h9M21 42h9"/></svg><h3>License</h3><p class="tag">Build on intellectual property that’s already developed.</p></div><div class="way-face way-back" aria-hidden="true"><h3>License</h3><p class="desc">Incorporate my proprietary frameworks, methodologies and business decision tools into your existing programs.</p></div></div><button type="button" class="flip-btn" aria-pressed="false" aria-label="Turn over: License"><span class="t-front">Turn over ↻</span><span class="t-back">Turn back ↺</span></button></article><article class="way" id="cocreate"><div class="way-in"><div class="way-face way-front"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" fill="none" stroke="#C9A457" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30l10-10 10 4 6-4 10 2 16 10"/><path d="M58 32l-10 10M6 30l14 14"/><path d="M26 24l-6 8c-1.5 2 1 4.5 3 3l7-5 9 9c1.5 1.5 4 0 3-2l-1-1 2 1c2 1 3.5-1.5 2-3l-1-1 1 .5c2 1 3.5-1.5 2-3L44 30"/><path d="M20 44l4 4c1.5 1.5 3.5 0 3-1.5M27 47l2 2c1.5 1.5 3.5 0 3-1.5"/></svg><h3>Co-create</h3><p class="tag">Create something neither of us would build alone.</p></div><div class="way-face way-back" aria-hidden="true"><h3>Co-create</h3><p class="desc">Combine our expertise to develop new programs, resources, learning experiences and business initiatives.</p></div></div><button type="button" class="flip-btn" aria-pressed="false" aria-label="Turn over: Co-create"><span class="t-front">Turn over ↻</span><span class="t-back">Turn back ↺</span></button></article><article class="way" id="refer"><div class="way-in"><div class="way-face way-front"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" fill="none" stroke="#C9A457" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="13" r="6"/><circle cx="14" cy="50" r="6"/><circle cx="50" cy="50" r="6"/><path d="M32 19v11M32 30L16 44M32 30l16 14"/></svg><h3>Refer</h3><p class="tag">Give your clients access to complementary expertise.</p></div><div class="way-face way-back" aria-hidden="true"><h3>Refer</h3><p class="desc">Connect the business owners you serve with specialized support in revenue strategy, business model design and growth.</p></div></div><button type="button" class="flip-btn" aria-pressed="false" aria-label="Turn over: Refer"><span class="t-front">Turn over ↻</span><span class="t-back">Turn back ↺</span></button></article></div>
+<p class="sp-talk">Looking for a keynote speaker? <a class="link" href="/media#topics">Explore the keynote topics.</a></p>
 </div></section>
 <section class="section dark collab" id="together"><div class="wrap">
 <div class="head"><p class="eyebrow">Better together</p><h2>What could we make possible together?</h2><p class="lead">Some opportunities are bigger than any one business. If your organization is committed to expanding entrepreneurial capacity, strengthening business performance or creating greater economic opportunity, there is a conversation worth having.</p></div>
@@ -479,5 +500,8 @@ const tg=document.querySelector('.toggle'),mn=document.getElementById('menu');tg
 </script>
 
 <script src="/cookie-consent.js" defer></script>
+<script>
+document.querySelectorAll('.way').forEach(function(c){var b=c.querySelector('.flip-btn'),bk=c.querySelector('.way-back'),fr=c.querySelector('.way-front');c.addEventListener('click',function(){var on=c.classList.toggle('on');b.setAttribute('aria-pressed',on);bk.setAttribute('aria-hidden',!on);fr.setAttribute('aria-hidden',on);});});
+</script>
 </body>
 </html>

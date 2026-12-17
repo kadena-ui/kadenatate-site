@@ -4,8 +4,31 @@
 (() => {
   const calm = matchMedia("(prefers-reduced-motion:reduce)");
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const label2 = (b, on) => b.textContent = on ? "Pause" : "Play";
   window.JournalMotion = {
     ease,
+    calm: () => calm.matches,
+    // How far stop n has arrived, 0 to 1, eased
+    q: (p, n) => ease(Math.max(0, Math.min(1, p - n + 1))),
+    // A short move after a tap. Reduced-motion readers get the end state at once.
+    tween(ms, paint) { if (calm.matches) return paint(1); const t = performance.now();
+      const f = n => { const k = Math.min(1, (n - t) / ms); paint(ease(k)); if (k < 1) requestAnimationFrame(f) }; requestAnimationFrame(f) },
+    // A looping picture. Runs only while on screen, always has a Pause button.
+    loop(id, { seconds, still = 0, draw }) {
+      const fig = document.getElementById(id), b = fig.querySelector("[data-play]"); let t = still, on = !calm.matches, seen = false, raf = 0, last = 0;
+      const f = n => { if (last) t = (t + (n - last) / 1000) % seconds; last = n; draw(t); raf = requestAnimationFrame(f) };
+      const sync = () => { cancelAnimationFrame(raf); last = 0; if (on && seen) raf = requestAnimationFrame(f); label2(b, on) };
+      b.addEventListener("click", () => { on = !on; sync() });
+      new IntersectionObserver(e => { seen = e[0].isIntersecting; sync() }, { threshold: .25 }).observe(fig);
+      draw(still); label2(b, on); return { seek: x => { on = false; t = x; sync(); draw(x) } };
+    },
+    // A picture that moves only as the reader scrolls
+    scroll(id, draw) {
+      const fig = document.getElementById(id); if (calm.matches) return draw(1), { seek: draw };
+      let held = false; const f = () => { if (held) return; const r = fig.getBoundingClientRect(), y = (r.top + r.height / 2) / innerHeight;
+        draw(Math.max(0, Math.min(1, (.82 - y) / .42))) };
+      addEventListener("scroll", f, { passive: true }); addEventListener("resize", f); f(); return { seek: x => { held = true; draw(x) } };
+    },
     scene(id, { captions, move = 1.1, hold = 3.1, draw }) {
       const fig = document.getElementById(id), cap = fig.querySelector(".mo-cap"),
         play = fig.querySelector("[data-play]"), dots = fig.querySelector(".mo-dots"), last = captions.length - 1;

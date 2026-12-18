@@ -18,6 +18,9 @@ SITE = "https://kadenatate.com"
 esc = lambda t: html.escape(t, quote=False)
 
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from sort_journal import sort_sections
+
 def read(p): return (ROOT / p).read_text(encoding="utf-8")
 def write(p, s): (ROOT / p).write_text(s, encoding="utf-8")
 
@@ -73,15 +76,15 @@ def publish(c):
     nxt = f'<a class="nx" href="/journal/{slug}"><small>Next</small><span>{esc(c["title"])}</span></a></nav>'
     if ps.count("<span></span></nav>") == 1: ps = ps.replace("<span></span></nav>", nxt)
 
-    # Card on the Journal page, at the end of its collection
+    # Card on the Journal page, first in its collection (newest first)
     drawing = re.search(r"<figure>(<svg.*?</svg>)", page, re.S)[1]
     day = dt.date.fromisoformat(c["date"]); nice = f"{day:%B} {day.day}, {day.year}"
     card = (f'<a class="pcard" href="/journal/{slug}"><span class="art">{drawing}</span><div class="pb">'
             f'<time datetime="{c["date"]}">{nice}</time><h3>{esc(c["title"])}</h3><p>{esc(c["teaser"])}</p>'
             f'<span class="more">Read</span></div></a>\n')
     i = journal.index(f'<section class="coll-sec" id="{c["section"]}"'); j = journal.index("</section>", i)
-    sec = journal[i:j]; k = sec.rindex("</a>") + 4
-    sec = sec[:k] + "\n" + card.rstrip("\n") + sec[k:]
+    sec = journal[i:j]; k = sec.index('<div class="pgrid">') + len('<div class="pgrid">')
+    sec = sec[:k] + card.rstrip("\n") + "\n" + sec[k:]
     if c["section"] == "growth-musings":
         bump = lambda m: m[1] + str(int(m[2]) + 1)
         for key in ("all", c["model"]):
@@ -106,6 +109,7 @@ def publish(c):
     schema(page, slug); schema(journal, "journal.html")
     shutil.copy(c["dir"] / "drawing.jpg", ROOT / "images" / "journal" / f"{slug}.jpg")
     pf.write_text(ps, encoding="utf-8"); target.write_text(page, encoding="utf-8")
+    journal = sort_sections(journal)
     write("journal.html", journal); write("sitemap-journal.xml", sm); write("llms.txt", llms); write("README.md", readme)
     shutil.rmtree(c["dir"]); print("published:", c["date"], c["title"])
     return True

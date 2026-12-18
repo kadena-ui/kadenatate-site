@@ -13,8 +13,8 @@ The 50 Shades of Paid site (50shadesofpaid.com) is a separate repository. Both s
 | `the-study.html`, `the-salon.html`, `the-advisory.html` | The three founder offers |
 | `strategic-partnerships.html` | For institutions and advisors |
 | `journal.html` | The Journal, eight collections |
-| `journal/` | 342 Journal pieces |
-| `posts/` | 166 Growth Musings pieces |
+| `journal/` | 352 Journal pieces |
+| `posts/` | 176 Growth Musings pieces |
 | `images/journal/` | The drawing for each piece, 1200 x 825 |
 | `about.html`, `media.html`, `testimonials.html`, `contact.html`, `legal.html` | Supporting pages |
 | `404.html` | Page not found |

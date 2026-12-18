@@ -88,7 +88,7 @@ Also DONE, outside the repository:
 
 | # | Task | Owner | Due |
 |---|---|---|---|
-| K-36 | Write, draw and animate the other 29 pieces in batches of ten. Load every one into `queue/` before the freeze. | Claude builds, Kadena merges | Jan 8 |
+| K-36 | Batch one (January 1 to 11) is written, drawn, animated and tested. Batch two is January 12 to 21. Batch three is January 22 to 30. Load every one into `queue/` before the freeze. | Claude builds, Kadena merges | Jan 8 |
 
 How it works: each piece waits in `queue/`. `.github/workflows/journal-6am.yml` runs `scripts/publish_journal.py`, which publishes whatever is due. To pull a piece, delete its folder. To move it, change the date in the folder name, `card.json` and `post.html`.
 
